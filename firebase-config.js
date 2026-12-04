@@ -2,7 +2,7 @@
 export const firebaseConfig = {
   apiKey: "AIzaSyAUWymXfx2EUp3x-Tga-5DpsNbGiYuZddQ",
   authDomain: "anvira-classroom.firebaseapp.com",
-  databaseURL: "PASTE_YOUR_DATABASE_URL_HERE",
+  databaseURL: "https://anvira-classroom-default-rtdb.firebaseio.com",
   projectId: "anvira-classroom",
   storageBucket: "anvira-classroom.firebasestorage.app",
   messagingSenderId: "611056476391",
