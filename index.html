@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>ANVIRA Classroom — Join lecture</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="student-body">
+  <main class="student-shell">
+    <header class="brand student-brand">
+      <div class="brand-mark">A</div>
+      <div><div class="brand-name">ANVIRA</div><div class="brand-sub">CLASSROOM</div></div>
+    </header>
+
+    <section class="student-card">
+      <div class="eyebrow">LIVE CLASSROOM</div>
+      <h1>Your voice<br><span>belongs here.</span></h1>
+      <p class="muted">Ask a question, share an answer, express an idea, or write anything relevant to today's class.</p>
+
+      <div id="session-status" class="session-status">Checking lecture link…</div>
+
+      <form id="message-form">
+        <label for="message">Your message</label>
+        <textarea id="message" maxlength="1000" rows="7" placeholder="Start typing here…" required></textarea>
+        <div class="form-meta"><span id="char-count">0 / 1000</span><span>No name or email required</span></div>
+        <button id="submit-button" class="button button-primary" type="submit" disabled>Send message <span aria-hidden="true">→</span></button>
+      </form>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    </section>
+    <footer class="student-footer">A respectful space to learn, ask and participate.</footer>
+  </main>
+  <script type="module" src="student.js"></script>
+</body>
+</html>

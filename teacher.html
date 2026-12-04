@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>ANVIRA Classroom — Teacher dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body class="teacher-body">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">A</div>
+      <div><div class="brand-name">ANVIRA</div><div class="brand-sub">CLASSROOM</div></div>
+    </a>
+    <div class="topbar-right"><span class="live-dot"></span><span>TEACHER CONSOLE</span></div>
+  </header>
+
+  <main class="dashboard">
+    <section id="login-panel" class="panel login-panel">
+      <div class="eyebrow">TEACHER ACCESS</div>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in with the teacher account configured in Firebase Authentication.</p>
+      <form id="login-form">
+        <label for="email">Teacher email</label>
+        <input id="email" type="email" autocomplete="username" required placeholder="you@example.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        <button class="button button-primary" type="submit">Sign in</button>
+      </form>
+      <div id="login-feedback" class="feedback" role="status"></div>
+    </section>
+
+    <section id="app-panel" hidden>
+      <div class="dashboard-heading">
+        <div><div class="eyebrow">YOUR CLASSROOM</div><h1>Live interaction</h1><p class="muted">Create a lecture link, show its QR code, and receive student messages live.</p></div>
+        <button id="sign-out" class="button button-quiet" type="button">Sign out</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel session-panel">
+          <div class="panel-heading"><div><div class="eyebrow">LECTURE SESSION</div><h2>Start a new lecture</h2></div><span class="session-icon">↗</span></div>
+          <label for="lecture-title">Lecture title <span class="optional">(optional)</span></label>
+          <input id="lecture-title" maxlength="80" placeholder="e.g. Deep Learning — Lecture 05">
+          <button id="create-session" class="button button-primary" type="button">Generate new QR code</button>
+          <div id="session-feedback" class="feedback" role="status"></div>
+          <div id="qr-area" class="qr-area" hidden>
+            <div id="qrcode" class="qr-code"></div>
+            <div class="qr-copy">
+              <strong id="active-title">Current lecture</strong>
+              <span id="session-id" class="mono"></span>
+              <a id="student-link" href="#" target="_blank" rel="noopener">Open student page ↗</a>
+              <button id="copy-link" class="button button-secondary" type="button">Copy student link</button>
+            </div>
+          </div>
+          <p class="tiny muted">Each new lecture gets a different session link and QR code. Keep the dashboard open during class.</p>
+        </section>
+
+        <section class="panel stats-panel">
+          <div class="eyebrow">LIVE INBOX</div>
+          <div class="stat-number" id="message-total">0</div>
+          <div class="muted">messages in this lecture</div>
+          <div class="inbox-note"><span class="live-dot"></span> Updates automatically while this page is open</div>
+        </section>
+      </div>
+
+      <section class="panel inbox-panel">
+        <div class="inbox-header"><div><div class="eyebrow">STUDENT PARTICIPATION</div><h2>Incoming messages</h2></div><span id="inbox-state" class="inbox-state">No active lecture</span></div>
+        <div id="empty-state" class="empty-state"><div class="empty-icon">✳</div><strong>Ready when you are</strong><p>Create a lecture session to display your QR code and receive messages here.</p></div>
+        <div id="messages-list" class="messages-list"></div>
+      </section>
+    </section>
+    <div id="global-feedback" class="global-feedback" role="status"></div>
+  </main>
+  <script type="module" src="teacher.js"></script>
+</body>
+</html>
